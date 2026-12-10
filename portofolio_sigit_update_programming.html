@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Portofolio Sigit Pratama, IT Support di Bandung. Berpengalaman dalam troubleshooting komputer, jaringan, maintenance, dan dokumentasi teknis.">
+  <title>Sigit Pratama | IT Support</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+   SIGIT PRATAMA — RESPONSIVE PORTFOLIO
+   ========================================================= */
+:root {
+  --navy: #10243b;
+  --navy-2: #193a5b;
+  --blue: #2d5d87;
+  --accent: #e5a43b;
+  --paper: #f5f7fa;
+  --white: #ffffff;
+  --ink: #172536;
+  --muted: #647386;
+  --line: #e1e7ee;
+  --soft-blue: #eaf1f7;
+  --green: #16845b;
+  --radius: 20px;
+  --shadow: 0 18px 48px rgba(16, 36, 59, .09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.section { padding: 100px 0; }
+.section-soft { background: var(--paper); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); font-weight: 800; }
+h3 { font-size: 1.08rem; font-weight: 800; }
+p { max-width: 70ch; }
+section[id] { scroll-margin-top: 86px; }
+
+/* Header & navigation */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.9);
+  border-bottom: 1px solid rgba(225,231,238,.85);
+  backdrop-filter: blur(16px);
+}
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+.brand-mark {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  color: var(--white); background: var(--navy); border-radius: 11px; font-size: .78rem;
+  box-shadow: 0 5px 12px rgba(16,36,59,.16);
+}
+.primary-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 30px); }
+.primary-nav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 700; transition: color .2s; }
+.primary-nav a:hover { color: var(--blue); }
+.mobile-contact, .menu-toggle { display: none !important; }
+.btn {
+  min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px 20px; border: 1px solid transparent; border-radius: 12px;
+  text-decoration: none; font: inherit; font-size: .9rem; font-weight: 800;
+  transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { color: var(--white); background: var(--navy); box-shadow: 0 8px 18px rgba(16,36,59,.16); }
+.btn-primary:hover { background: var(--blue); box-shadow: 0 10px 22px rgba(16,36,59,.2); }
+.btn-secondary { color: var(--navy); background: var(--white); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--navy); }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden; padding: 82px 0 88px;
+  background: radial-gradient(circle at 88% 12%, rgba(229,164,59,.13), transparent 26%),
+              linear-gradient(135deg, #f5f8fb 0%, #edf3f8 100%);
+}
+.hero::before {
+  content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(45,93,135,.08);
+  border-radius: 50%; right: -190px; bottom: -280px; pointer-events: none;
+}
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); gap: clamp(40px, 7vw, 88px); align-items: center; }
+.hero-content { min-width: 0; }
+.eyebrow, .section-label, .panel-kicker, .experience-type, .credential-label {
+  color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .15em;
+}
+.eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 24px; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(22,132,91,.1); }
+.avatar {
+  width: 126px; height: 126px; padding: 5px; margin-bottom: 24px;
+  border-radius: 50%; background: var(--white); border: 1px solid rgba(45,93,135,.16);
+  box-shadow: 0 12px 30px rgba(16,36,59,.13);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 50%; }
+.intro { color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.hero h1 { color: var(--navy); font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 800; letter-spacing: -.075em; line-height: 1.08; }
+.hero h1 span { color: var(--blue); }
+.role { margin-top: 12px; color: var(--navy-2); font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 800; }
+.role-divider { color: var(--accent); padding-inline: 4px; }
+.lead { margin-top: 18px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: var(--muted); font-size: .83rem; font-weight: 600; }
+.meta span { display: inline-flex; align-items: center; gap: 8px; }
+.meta span span { color: var(--blue); }
+
+/* Work highlights panel */
+.work-panel { padding: 27px; background: var(--white); border: 1px solid rgba(225,231,238,.9); border-radius: 22px; box-shadow: var(--shadow); }
+.panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panel-kicker { font-size: .65rem; }
+.panel-top h2 { margin-top: 7px; color: var(--navy); font-size: 1.35rem; }
+.panel-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--blue); background: var(--soft-blue); font-size: 1.4rem; }
+.panel-description { margin-top: 9px; color: var(--muted); font-size: .85rem; }
+.task-list { margin-top: 18px; }
+.task { display: flex; align-items: flex-start; gap: 12px; padding: 17px 0; border-top: 1px solid var(--line); }
+.task-icon { flex: 0 0 36px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--soft-blue); color: var(--blue); font-size: 1.1rem; }
+.task-copy { min-width: 0; flex: 1; }
+.task-copy h3 { color: var(--navy); font-size: .88rem; letter-spacing: -.02em; }
+.task-copy p { margin-top: 4px; color: var(--muted); font-size: .77rem; line-height: 1.55; }
+.task-status { flex: none; padding: 4px 8px; color: var(--green); background: #e8f5ef; border-radius: 99px; font-size: .65rem; font-weight: 800; }
+.panel-footer { display: flex; align-items: center; gap: 9px; margin-top: 6px; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .72rem; font-weight: 600; }
+.panel-footer .status-dot { width: 7px; height: 7px; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(40px, 7vw, 90px); }
+.section-label { margin-bottom: 12px; }
+.section-copy h2, .section-heading h2 { margin-bottom: 20px; color: var(--navy); }
+.section-copy p:not(.section-label) { color: var(--muted); }
+.section-copy p + p { margin-top: 14px; }
+.stats-grid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 220px; }
+.stat-card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; }
+.stat-card strong { display: block; color: var(--navy); font-size: 1.7rem; font-weight: 800; line-height: 1.2; }
+.stat-card span { display: block; margin-top: 5px; color: var(--muted); font-size: .75rem; font-weight: 600; }
+
+/* Skills */
+.section-heading { max-width: 680px; margin-bottom: 36px; }
+.section-heading > p:last-child { color: var(--muted); }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.info-card { position: relative; padding: 27px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.info-card:hover { transform: translateY(-4px); border-color: rgba(45,93,135,.28); box-shadow: var(--shadow); }
+.card-number { position: absolute; top: 23px; right: 25px; color: #a8b5c3; font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
+.card-symbol { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 19px; color: var(--blue); background: var(--soft-blue); border-radius: 13px; font-size: 1.3rem; }
+.info-card h3 { margin-bottom: 12px; color: var(--navy); }
+.info-card ul, .experience-card ul { padding-left: 19px; color: var(--muted); font-size: .87rem; }
+.info-card li + li, .experience-card li + li { margin-top: 7px; }
+.toolkit { margin-top: 30px; }
+.toolkit h3 { color: var(--navy); font-size: .95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.tag { padding: 8px 13px; color: var(--navy-2); background: #e7eef5; border: 1px solid #dce6ef; border-radius: 9px; font-size: .77rem; font-weight: 700; }
+
+/* Experience timeline */
+.timeline { position: relative; display: grid; gap: 18px; max-width: 900px; margin-left: 8px; padding-left: 30px; list-style: none; }
+.timeline::before { content: ""; position: absolute; top: 15px; bottom: 28px; left: 5px; width: 2px; background: var(--line); }
+.timeline-item { position: relative; }
+.timeline-item::before { content: ""; position: absolute; top: 29px; left: -31px; width: 13px; height: 13px; border: 4px solid var(--blue); border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px var(--white); }
+.experience-card { padding: 25px 28px; background: var(--white); border: 1px solid var(--line); border-radius: 17px; }
+.experience-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.experience-type { font-size: .62rem; }
+.experience-top h3 { margin-top: 6px; color: var(--navy); font-size: 1.15rem; }
+.date { flex: none; color: var(--blue); font-size: .77rem; font-weight: 800; }
+.company { margin-top: 5px; margin-bottom: 14px; color: var(--muted); font-size: .88rem; font-weight: 700; }
+.experience-card ul { font-size: .85rem; }
+
+/* Credentials */
+.credentials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+.credential-card { min-height: 220px; padding: 25px; background: var(--white); border: 1px solid var(--line); border-radius: 17px; }
+.credential-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 19px; border-radius: 12px; background: var(--soft-blue); color: var(--blue); font-size: 1.2rem; }
+.credential-label { margin-bottom: 8px; font-size: .62rem; }
+.credential-card h3 { color: var(--navy); font-size: 1rem; }
+.credential-card > p:not(.credential-label) { margin-top: 7px; color: var(--muted); font-size: .83rem; }
+.credential-date { display: inline-block; margin-top: 12px; color: var(--blue); font-size: .75rem; font-weight: 800; }
+
+/* Contact & footer */
+.contact-section { padding-top: 55px; }
+.contact-card { position: relative; overflow: hidden; padding: clamp(34px, 6vw, 65px) 28px; text-align: center; color: var(--white); background: radial-gradient(circle at 90% 0%, rgba(229,164,59,.2), transparent 28%), var(--navy); border-radius: 25px; }
+.contact-card::after { content: ""; position: absolute; width: 260px; height: 260px; left: -150px; bottom: -190px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; pointer-events: none; }
+.contact-card .section-label { color: #e9b75f; }
+.contact-card h2 { max-width: 700px; margin: 0 auto 13px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.contact-card > p:not(.section-label) { margin: 0 auto; color: #c5d2df; }
+.contact-actions { justify-content: center; margin-top: 27px; }
+.btn-light { color: var(--navy); background: var(--accent); }
+.btn-light:hover { background: #f0b95f; }
+.btn-outline-light { color: var(--white); border-color: rgba(255,255,255,.55); background: transparent; }
+.btn-outline-light:hover { color: var(--navy); background: var(--white); }
+.contact-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 24px; margin-top: 27px; color: #c5d2df; font-size: .78rem; }
+.contact-details a { text-decoration: none; }
+.contact-details a:hover { color: var(--white); text-decoration: underline; }
+.site-footer { padding: 25px 0 35px; color: var(--muted); font-size: .78rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+.footer-inner a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr); gap: 30px; }
+  .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .stats-grid { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat-card { padding: 16px; }
+  .credentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .wrap { width: min(100% - 36px, 560px); }
+  .section { padding: 72px 0; }
+  .nav { min-height: 68px; }
+  .nav-cta { display: none; }
+  .menu-toggle {
+    display: flex !important; flex-direction: column; justify-content: center; gap: 5px;
+    width: 42px; height: 42px; padding: 9px; border: 1px solid var(--line);
+    border-radius: 11px; background: var(--white); cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--navy); }
+  .primary-nav {
+    position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 18px 16px; background: var(--white); border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 22px rgba(16,36,59,.08);
+  }
+  .primary-nav.is-open { display: flex; }
+  .primary-nav a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .primary-nav .mobile-contact { display: block !important; color: var(--blue); border-bottom: 0; }
+  .hero { padding: 58px 0 65px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+  .hero h1 { font-size: clamp(2.75rem, 13vw, 4rem); }
+  .avatar { width: 112px; height: 112px; }
+  .work-panel { padding: 23px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .credentials-grid { grid-template-columns: 1fr; }
+  .credential-card { min-height: auto; }
+}
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .wrap { width: calc(100% - 32px); }
+  .section { padding: 62px 0; }
+  .hero { padding-top: 45px; }
+  .eyebrow { margin-bottom: 19px; font-size: .65rem; }
+  .lead { font-size: .93rem; }
+  .cta { gap: 10px; }
+  .cta .btn { width: 100%; }
+  .meta { flex-direction: column; gap: 8px; }
+  .work-panel { padding: 19px; border-radius: 17px; }
+  .task { gap: 9px; }
+  .task-status { font-size: .59rem; padding: 4px 6px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-card { display: flex; align-items: center; gap: 13px; }
+  .stat-card strong { min-width: 62px; font-size: 1.45rem; }
+  .stat-card span { margin-top: 0; }
+  .info-card, .experience-card, .credential-card { padding: 21px; }
+  .timeline { padding-left: 24px; margin-left: 5px; }
+  .timeline-item::before { left: -25px; }
+  .experience-top { flex-direction: column; gap: 8px; }
+  .date { white-space: normal; }
+  .contact-card { padding: 38px 20px; border-radius: 19px; }
+  .contact-details { flex-direction: column; gap: 8px; }
+  .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+    </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#atas" aria-label="Sigit Pratama, beranda">
+        <span class="brand-mark">SP</span>
+        <span>Sigit Pratama</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#sertifikasi">Sertifikasi</a>
+        <a class="mobile-contact" href="#kontak">Hubungi saya</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#kontak">Hubungi saya <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <!-- <div class="eyebrow"><span class="status-dot"></span> PORTOFOLIO PROFESIONAL</div> -->
+
+          <div class="avatar">
+            <img src="data:image/webp;base64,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" alt="Foto profil Sigit Pratama" fetchpriority="high">
+          </div>
+
+          <p class="intro">Halo, saya</p>
+          <h1>Sigit <span>Pratama.</span></h1>
+          <p class="role">IT Support <span class="role-divider">·</span> Technical Support</p>
+          <p class="lead">
+            Lulusan Teknik Informatika dengan pengalaman lebih dari 2 tahun menangani troubleshooting
+            perangkat, jaringan, dan dokumentasi teknis untuk menjaga operasional kantor dan produksi tetap berjalan.
+          </p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="https://wa.me/6288229209104" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">☏</span> Chat WhatsApp
+            </a>
+            <a class="btn btn-secondary" href="#pengalaman">Lihat pengalaman <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <div class="meta">
+            <span><span aria-hidden="true">⌖</span> Bandung, Jawa Barat</span>
+            <span><span aria-hidden="true">●</span> Terbuka untuk peluang baru</span>
+          </div>
+        </div>
+
+        <aside class="work-panel" aria-label="Contoh pekerjaan IT Support">
+          <div class="panel-top">
+            <div>
+              <span class="panel-kicker">WORK HIGHLIGHTS</span>
+              <h2>Penanganan teknis</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">⌘</span>
+          </div>
+          <p class="panel-description">Contoh aktivitas dukungan teknis sehari-hari.</p>
+
+          <div class="task-list">
+            <article class="task">
+              <span class="task-icon" aria-hidden="true">▣</span>
+              <div class="task-copy">
+                <h3>Scanner tidak terbaca</h3>
+                <p>Instalasi ulang driver dan pengujian perangkat.</p>
+              </div>
+              <span class="task-status">Selesai</span>
+            </article>
+            <article class="task">
+              <span class="task-icon" aria-hidden="true">⌁</span>
+              <div class="task-copy">
+                <h3>Jalur jaringan ruang produksi</h3>
+                <p>Penarikan dan pengujian kabel jaringan.</p>
+              </div>
+              <span class="task-status">Selesai</span>
+            </article>
+            <article class="task">
+              <span class="task-icon" aria-hidden="true">◷</span>
+              <div class="task-copy">
+                <h3>Maintenance komputer</h3>
+                <p>Pencatatan dan penjadwalan pemeliharaan.</p>
+              </div>
+              <span class="task-status">Terjadwal</span>
+            </article>
+          </div>
+          <div class="panel-footer"><span class="status-dot"></span> Fokus pada layanan yang andal dan terdokumentasi</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="wrap about-grid">
+        <div class="section-copy">
+          <p class="section-label">PROFIL SINGKAT</p>
+          <h2>Tentang saya</h2>
+          <p>Saya lulusan Sarjana Teknik Informatika dengan pengalaman lebih dari 2 tahun di bidang IT Support, administrasi produksi, dan pengelolaan laboratorium komputer.</p>
+          <p>Saya terbiasa menangani troubleshooting hardware dan software, instalasi sistem, manajemen jaringan, serta koordinasi operasional. Saya memiliki sertifikasi Junior Mobile Programmer (BNSP) dan terbiasa menyusun dokumentasi teknis secara rapi.</p>
+          <p>Saya pribadi yang cekatan, bertanggung jawab, mampu bekerja secara mandiri maupun dalam tim, serta memiliki kemauan untuk terus mempelajari teknologi baru. Di luar bidang IT Support, saya juga sedang mengembangkan kemampuan pemrograman dasar dengan mempelajari HTML, PHP, Flutter, dan CodeIgniter (CI).</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><strong>2+</strong><span>Tahun pengalaman IT Support</span></div>
+          <div class="stat-card"><strong>3</strong><span>Pengalaman di beberapa posisi</span></div>
+          <div class="stat-card"><strong>BNSP</strong><span>Sertifikasi profesi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="keahlian">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">KOMPETENSI</p>
+          <h2>Keahlian utama</h2>
+          <p>Keahlian teknis dan operasional yang mendukung kelancaran aktivitas kerja.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="info-card">
+            <span class="card-number">01</span>
+            <div class="card-symbol" aria-hidden="true">⌘</div>
+            <h3>Troubleshooting</h3>
+            <ul>
+              <li>Menangani keluhan pengguna terkait komputer, scanner, dan perangkat jaringan.</li>
+              <li>Instalasi, konfigurasi, dan pemeliharaan perangkat keras maupun perangkat lunak.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="card-number">02</span>
+            <div class="card-symbol" aria-hidden="true">⌁</div>
+            <h3>Manajemen jaringan</h3>
+            <ul>
+              <li>Mendukung kegiatan maintenance jaringan.</li>
+              <li>Penarikan kabel jaringan untuk jalur baru atau peremajaan perangkat.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="card-number">03</span>
+            <div class="card-symbol" aria-hidden="true">▤</div>
+            <h3>Dokumentasi teknis</h3>
+            <ul>
+              <li>Membuat jadwal pemeliharaan (maintenance).</li>
+              <li>Mencatat gangguan dan langkah penanganannya.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="card-number">04</span>
+            <div class="card-symbol" aria-hidden="true">◎</div>
+            <h3>Koordinasi dan kolaborasi</h3>
+            <ul>
+              <li>Bekerja sama dengan tim produksi untuk menjaga kelancaran operasional.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="card-number">05</span>
+            <div class="card-symbol" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Dasar pemrograman</h3>
+            <ul>
+              <li>Mempelajari dasar HTML dan PHP untuk memahami pembuatan website.</li>
+              <li>Mengenal Flutter dan CodeIgniter (CI) serta terus berlatih melalui proyek sederhana.</li>
+              <li>Masih dalam tahap belajar dan mengembangkan kemampuan pemrograman.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="toolkit">
+          <h3>Kompetensi pendukung</h3>
+          <div class="tags" aria-label="Keahlian tambahan">
+            <span class="tag">Microsoft Office</span>
+            <span class="tag">Data Entry</span>
+            <span class="tag">Maintenance Hardware</span>
+            <span class="tag">Maintenance Software</span>
+            <span class="tag">Instalasi Sistem</span>
+            <span class="tag">HTML · Dasar</span>
+            <span class="tag">PHP · Dasar</span>
+            <span class="tag">Flutter · Dasar</span>
+            <span class="tag">CodeIgniter · Dasar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengalaman">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">PERJALANAN KARIER</p>
+          <h2>Pengalaman kerja</h2>
+          <p>Pengalaman profesional dalam dukungan IT, administrasi, dan pengelolaan laboratorium komputer.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <article class="experience-card">
+              <div class="experience-top">
+                <div><span class="experience-type">IT SUPPORT</span><h3>Staff IT</h3></div>
+                <span class="date">Oktober 2023 – Agustus 2025</span>
+              </div>
+              <p class="company">PT. Ayoe Indotama Textile</p>
+              <ul>
+                <li>Memberi dukungan teknis untuk perangkat komputer, scanner, dan jaringan.</li>
+                <li>Menarik kabel jaringan untuk jalur baru dan peremajaan perangkat.</li>
+                <li>Membuat jadwal maintenance serta mencatat gangguan dan penanganannya.</li>
+                <li>Berkoordinasi dengan tim produksi agar operasional berjalan lancar.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="experience-card">
+              <div class="experience-top">
+                <div><span class="experience-type">ADMINISTRASI</span><h3>Admin Produksi</h3></div>
+                <span class="date">Agustus 2022 – Oktober 2023</span>
+              </div>
+              <p class="company">PT. Ayoe Indotama Textile</p>
+              <ul>
+                <li>Mencatat dan mendata hasil produksi.</li>
+                <li>Membuat memo untuk keperluan karyawan dan operator, seperti surat lembur dan berita acara kecelakaan kerja.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="experience-card">
+              <div class="experience-top">
+                <div><span class="experience-type">LABORATORIUM KOMPUTER</span><h3>Staff Laboran</h3></div>
+                <span class="date">Mei 2017 – Februari 2019</span>
+              </div>
+              <p class="company">PTIPD UIN Sunan Gunung Djati Bandung</p>
+              <ul>
+                <li>Merawat infrastruktur laboratorium komputer.</li>
+                <li>Menginstal software untuk penerimaan mahasiswa baru berbasis CBT (Computer Based Test).</li>
+                <li>Bertugas sebagai teknisi komputer pada periode penerimaan mahasiswa baru (PMB).</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="sertifikasi">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-label">KUALIFIKASI</p>
+          <h2>Sertifikasi, pendidikan & bahasa</h2>
+        </div>
+        <div class="credentials-grid">
+          <article class="credential-card">
+            <span class="credential-icon" aria-hidden="true">✦</span>
+            <p class="credential-label">SERTIFIKASI</p>
+            <h3>Junior Mobile Programmer</h3>
+            <p>BNSP (PIDI)</p>
+            <span class="credential-date">6 Januari 2025</span>
+          </article>
+          <article class="credential-card">
+            <span class="credential-icon" aria-hidden="true">⌂</span>
+            <p class="credential-label">PENDIDIKAN</p>
+            <h3>Sarjana Teknik</h3>
+            <p>Universitas Islam Negeri Sunan Gunung Djati Bandung</p>
+          </article>
+          <article class="credential-card">
+            <span class="credential-icon" aria-hidden="true">文</span>
+            <p class="credential-label">BAHASA</p>
+            <h3>Bahasa komunikasi</h3>
+            <p>Indonesia<br>Sunda</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="kontak">
+      <div class="wrap">
+        <div class="contact-card">
+          <p class="section-label">MARI TERHUBUNG</p>
+          <h2>Siap mendukung kebutuhan IT Anda.</h2>
+          <p>Hubungi saya untuk berdiskusi mengenai peluang kerja atau kebutuhan dukungan teknis.</p>
+          <div class="cta contact-actions">
+            <a class="btn btn-light" href="https://wa.me/6288229209104" target="_blank" rel="noopener noreferrer">Chat WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline-light" href="mailto:Sigitpratammaa@gmail.com">Kirim email <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-details">
+            <a href="tel:+6288229209104">0882-2920-9104</a>
+            <a href="mailto:Sigitpratammaa@gmail.com">Sigitpratammaa@gmail.com</a>
+            <span>Bandung, Jawa Barat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Sigit Pratama</span>
+      <a href="#atas">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.primary-nav');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+
+    navigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Buka menu navigasi');
+        navigation.classList.remove('is-open');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
